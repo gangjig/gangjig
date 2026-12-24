@@ -5,6 +5,30 @@ tooling that makes agents reliable in production. My open-source projects are
 small, tested, single-purpose tools built around ideas from current agent
 research, each with a design note explaining the trade-offs.
 
+## Upstream contributions
+
+Security and reliability fixes in larger open-source projects I use and study:
+
+- **[crewAI](https://github.com/crewAIInc/crewAI)** — Reported and first fixed
+  an SSRF hole in `SeleniumScrapingTool`, which handed LLM-supplied URLs to
+  Chrome unchecked ([#9261](https://github.com/crewAIInc/crewAI/issues/9261),
+  [#9262](https://github.com/crewAIInc/crewAI/pull/9262), merged). The
+  backslash hidden-host check from that work was merged into the shared SSRF
+  guard in crewai-core with me as co-author
+  ([#9989](https://github.com/crewAIInc/crewAI/pull/9989)); maintainers then
+  extended the guard to `FileUrl` fetching
+  ([#9991](https://github.com/crewAIInc/crewAI/pull/9991)).
+- **[haystack](https://github.com/deepset-ai/haystack)** — Human-in-the-loop
+  confirmation UI sanitized tool parameters but rendered tool name and
+  description raw, letting external MCP/OpenAPI metadata spoof the approval
+  panel ([#14460](https://github.com/deepset-ai/haystack/issues/14460),
+  [#14461](https://github.com/deepset-ai/haystack/pull/14461), in review).
+- **[llm](https://github.com/simonw/llm)** — Preserve token usage in
+  `Response.from_row()`
+  ([#1787](https://github.com/simonw/llm/pull/1787), approved in review,
+  awaiting merge); scrub secrets from logs.db
+  ([#1873](https://github.com/simonw/llm/pull/1873), open).
+
 ## Featured projects
 
 - **[ace-in-a-box](https://github.com/gangjig/ace-in-a-box)** — A self-evolving
