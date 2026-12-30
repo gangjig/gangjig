@@ -28,6 +28,11 @@ Security and reliability fixes in larger open-source projects I use and study:
   ([#1787](https://github.com/simonw/llm/pull/1787), approved in review,
   awaiting merge); scrub secrets from logs.db
   ([#1873](https://github.com/simonw/llm/pull/1873), open).
+- **[phoenix](https://github.com/Arize-ai/phoenix)** — Sync and async
+  `get_experiment` dropped error-only annotations, so failed evaluations
+  could disappear from experiment results
+  ([#19242](https://github.com/Arize-ai/phoenix/issues/19242),
+  [#19243](https://github.com/Arize-ai/phoenix/pull/19243), in review).
 
 ## Featured projects
 
@@ -37,7 +42,7 @@ Security and reliability fixes in larger open-source projects I use and study:
 - **[stateledger](https://github.com/gangjig/stateledger)** — Explicit-state
   memory for long-running agents: append-only evidence kept separate from
   conclusions, with full provenance, plus a gap ledger that keeps
-  unanswered questions together with the evidence tried. *125 tests*
+  unanswered questions together with the evidence tried. *220 tests*
 - **[decidekit](https://github.com/gangjig/decidekit)** — Evaluate decision
   models (yes-no / choice / score) on accuracy, calibration (Brier, ECE), and
   cost per correct decision. *81 tests*
@@ -84,10 +89,12 @@ Security and reliability fixes in larger open-source projects I use and study:
   agent behavior: deterministic assertions over the trace your agent
   actually left behind, with every failure naming the exact step, plus
   perturbation checks that deliberately tamper with a trace to expose
-  blind spots in the assertions. *30 tests*
+  blind spots in the assertions, including interrupted-tool-call handoff
+  assertions — a recovery message may only claim what the trace proves.
+  *161 tests*
 - **[contextpack](https://github.com/gangjig/contextpack)** — Assemble LLM
   context under a hard token budget, with the drop decisions explicit and
-  a manifest to prove them. *19 tests*
+  a manifest to prove them. *43 tests*
 - **[compaction-bench](https://github.com/gangjig/compaction-bench)** —
   Compare context-compaction strategies (full history, single-action,
   end-of-conversation, sliding window, periodic summary) on the same
@@ -136,6 +143,11 @@ Security and reliability fixes in larger open-source projects I use and study:
   where they disagree: same-family review misses violations another
   family catches, so disagreement is the signal. CLI gate with JSON
   output and a no-API-keys demo. *80 tests*
+- **[storefront-ring-check](https://github.com/gangjig/storefront-ring-check)**
+  — Measure how easily coordinated fake storefronts hijack a shopping
+  agent's ranking by copying an honest seller's legitimate signals
+  (title, price, rating, badges); reports hijack rate, honest purchase-rate
+  drop, and per-signal ablation. *29 tests*
 
 ## What I care about
 
@@ -143,6 +155,9 @@ Security and reliability fixes in larger open-source projects I use and study:
 - Evaluation that matches production: calibration and cost per successful task,
   not leaderboard scores or per-token prices
 - Guardrails enforced by tooling, not by hoping the model follows instructions
+- Transaction reliability for shopping agents: approval bound to the whole
+  order, evidence gathered independently of the agent, and completion
+  claims reconciled against system records
 
 All projects are MIT-licensed, tested, and built to be read — start with the
 README and the design notes.
